@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <main className="min-h-screen p-6 grid place-items-center">
       <div className="max-w-xl w-full space-y-6">
-        <h1 className="text-2xl font-semibold">Next.js 15 + Wagmi + RainbowKit</h1>
+        <h1 className="text-2xl font-semibold">Next.js 15 + Wagmi + RainbowKitt</h1>
         <ConnectButton />
 
         {isConnected && (

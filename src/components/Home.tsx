@@ -1,6 +1,6 @@
 // di dalam Home component (client component)
 import { useEffect, useState } from "react";
-import { erc20Contract } from "@/lib/contracts";
+import { erc20Contract } from "../app/lib/contarcts";
 
 const [tokenName, setTokenName] = useState<string>();
 

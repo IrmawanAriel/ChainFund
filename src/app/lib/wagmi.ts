@@ -18,7 +18,7 @@ export const config = getDefaultConfig({
     [sepolia.id]: http(),   // otomatis pakai public RPC; ganti dengan Alchemy/Infura bila perlu
     [localhost.id]: http("http://127.0.0.1:8545"),
   },
-  ssr: true,
+  ssr: false, // Disable SSR for WalletConnect
 });
 
 // Opsional: akses createConfig di luar RainbowKit
@@ -28,5 +28,5 @@ export const wagmiConfig = createConfig({
     [sepolia.id]: http(),
     [localhost.id]: http("http://127.0.0.1:8545"),
   },
-  ssr: true,
+  ssr: false, // Disable SSR for WalletConnect
 });
