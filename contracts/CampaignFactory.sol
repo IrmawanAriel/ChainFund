@@ -24,10 +24,10 @@ contract CampaignFactory {
             duration
         );
 
-        // registry - simpan alamat
+        // registry - simpen alamat
         allCampaigns.push(address(newCampaign));
 
-        // kirim notif bahwa campaign telah di buat
+        // kirim notif campaig di buat
         emit CampaignCreated(address(newCampaign), msg.sender);
 
     }

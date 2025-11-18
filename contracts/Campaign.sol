@@ -158,8 +158,8 @@ contract Campaign is ReentrancyGuard {
         return token == address(0);
     }
 
-        /**
-     * @return summary ringkasan state penting untuk frontend
+    /**
+     * @return summary ringkasan state 
      */
     function getSummary() external view returns (
             address _owner,
