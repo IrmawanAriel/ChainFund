@@ -1,57 +1,221 @@
-# Sample Hardhat 3 Beta Project (`node:test` and `viem`)
+# 🔗 ChainFund - Decentralized Crowdfunding Platform
 
-This project showcases a Hardhat 3 Beta project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+A modern, decentralized crowdfunding platform built on Ethereum blockchain using Next.js, Wagmi, and RainbowKit.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## ✨ Features
 
-## Project Overview
+- **Create Campaigns**: Launch fundraising campaigns with customizable goals and durations
+- **Smart Contract Powered**: All transactions secured by Ethereum smart contracts
+- **ETH Fundraising**: Support campaigns with ETH directly from your wallet
+- **Refund Protection**: Automatic refunds if campaign goals aren't met
+- **Owner Withdrawal**: Campaign owners can withdraw funds when goals are reached
+- **Beautiful UI**: Modern, responsive interface with Tailwind CSS
+- **RainbowKit Integration**: Seamless wallet connection experience
+- **Real-time Updates**: Live campaign progress tracking
 
-This example project includes:
+## �� Tech Stack
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+- **Frontend**: Next.js 15 (App Router)
+- **Blockchain**: Ethereum, Wagmi v2, Viem
+- **Wallet**: RainbowKit
+- **Styling**: Tailwind CSS
+- **Smart Contracts**: Solidity (Hardhat)
+- **Package Manager**: pnpm
 
-## Usage
+## 📦 Installation
 
-### Running Tests
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd web3-chainfund-project
 
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
+# Install dependencies
+pnpm install
 ```
 
-You can also selectively run the Solidity or `node:test` tests:
+## ⚙️ Configuration
 
-```shell
-npx hardhat test solidity
-npx hardhat test nodejs
+1. Create a `.env.local` file in the root directory:
+
+```env
+NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_walletconnect_project_id
+NEXT_PUBLIC_CHAIN_ID=31337  # 31337 for localhost, 11155111 for Sepolia
 ```
 
-### Make a deployment to Sepolia
+2. Get your WalletConnect Project ID:
+   - Visit [WalletConnect Cloud](https://cloud.walletconnect.com/)
+   - Create a new project
+   - Copy the Project ID
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+## 🛠️ Development
 
-To run the deployment to a local chain:
+### Start Local Hardhat Node
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+```bash
+# Terminal 1: Start local blockchain
+npx hardhat node
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+### Deploy Contracts
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+```bash
+# Terminal 2: Deploy to localhost
+npx hardhat ignition deploy ignition/modules/CampaignFactory.ts --network localhost
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+# Or deploy to Sepolia testnet
+npx hardhat ignition deploy ignition/modules/CampaignFactory.ts --network sepolia
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+### Generate ABI and Addresses
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+After deploying contracts, generate the ABI and addresses:
+
+```bash
+pnpm gen:abi
 ```
+
+This will create:
+- `src/app/lib/.generated/abis/Campaign.json`
+- `src/app/lib/.generated/abis/CampaignFactory.json`
+- `src/app/lib/.generated/addresses.json`
+
+### Start Development Server
+
+```bash
+# Terminal 3: Start Next.js dev server
+pnpm dev
+```
+
+Visit [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+```
+web3-chainfund-project/
+├── contracts/              # Solidity smart contracts
+│   ├── Campaign.sol       # Individual campaign contract
+│   └── CampaignFactory.sol # Factory for creating campaigns
+├── src/
+│   ├── app/
+│   │   ├── campaigns/
+│   │   │   ├── [address]/  # Campaign detail page
+│   │   │   ├── create/     # Create campaign page
+│   │   │   └── page.tsx    # All campaigns list
+│   │   ├── lib/
+│   │   │   ├── contracts.ts    # Contract ABIs and addresses
+│   │   │   ├── wagmi.ts        # Wagmi configuration
+│   │   │   └── .generated/     # Auto-generated files
+│   │   ├── layout.tsx      # Root layout with navigation
+│   │   ├── page.tsx        # Home page
+│   │   └── providers.tsx   # Web3 providers wrapper
+│   └── components/         # Reusable React components
+├── scripts/
+│   └── generate-abi-and-addresses.ts  # ABI generation script
+└── ignition/              # Hardhat Ignition deployment modules
+```
+
+## 🎯 Main Features
+
+### 1. Create Campaign
+- Set campaign title and description
+- Define funding goal in ETH
+- Set campaign duration in days
+- Automatic campaign deployment
+
+### 2. Browse Campaigns
+- View all active and ended campaigns
+- See campaign progress and statistics
+- Filter by status (Active/Ended/Successful)
+
+### 3. Campaign Details
+- View complete campaign information
+- Real-time progress tracking
+- Donate to campaigns
+- Owner can withdraw if goal reached
+- Donors can request refunds if goal not met
+
+### 4. Wallet Integration
+- Connect with MetaMask, WalletConnect, etc.
+- View wallet balance
+- Track personal donations
+- Manage transactions
+
+## 🔧 Smart Contracts
+
+### Campaign Contract
+- `donateETH()`: Donate ETH to campaign
+- `withdraw()`: Owner withdraws funds (goal reached)
+- `refund()`: Donors request refund (goal not reached)
+- `getSummary()`: Get campaign details
+
+### CampaignFactory Contract
+- `createCampaign()`: Deploy new campaign
+- `getAllCampaigns()`: Get all campaign addresses
+
+## 🎨 UI Components
+
+All pages feature:
+- Gradient backgrounds
+- Responsive design
+- Loading states
+- Transaction feedback
+- Error handling
+- Success notifications
+
+## 📝 Scripts
+
+```bash
+# Development
+pnpm dev              # Start dev server
+pnpm build            # Build for production
+pnpm start            # Start production server
+
+# Smart Contracts
+pnpm compile          # Compile contracts
+pnpm test             # Run contract tests
+pnpm gen:abi          # Generate ABIs and addresses
+
+# Hardhat
+npx hardhat node      # Start local blockchain
+npx hardhat console   # Hardhat console
+```
+
+## 🌐 Supported Networks
+
+- **Localhost** (Chain ID: 31337) - For development
+- **Sepolia Testnet** (Chain ID: 11155111) - For testing
+
+## 🔒 Security Features
+
+- ReentrancyGuard protection
+- Owner-only functions
+- Time-based validations
+- Goal-based withdrawal conditions
+- Safe ETH transfers
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- Powered by [Wagmi](https://wagmi.sh/)
+- UI by [Tailwind CSS](https://tailwindcss.com/)
+- Wallets by [RainbowKit](https://www.rainbowkit.com/)
+
+## 📧 Support
+
+For issues and questions, please open an issue on GitHub.
+
+---
+
+**Made with ❤️ by the ChainFund Team**
