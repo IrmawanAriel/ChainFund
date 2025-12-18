@@ -161,7 +161,7 @@ export default function CreateCampaignPage() {
                   value={formData.title}
                   onChange={handleChange}
                   placeholder="e.g., Save the Ocean Campaign"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-500"
                   disabled={isPending || isConfirming}
                   required
                 />
@@ -181,7 +181,7 @@ export default function CreateCampaignPage() {
                   onChange={handleChange}
                   placeholder="Tell people about your campaign..."
                   rows={5}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none placeholder:text-gray-500"
                   disabled={isPending || isConfirming}
                   required
                 />
@@ -203,7 +203,7 @@ export default function CreateCampaignPage() {
                   placeholder="0.0"
                   step="0.01"
                   min="0"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-500"
                   disabled={isPending || isConfirming}
                   required
                 />
@@ -227,7 +227,7 @@ export default function CreateCampaignPage() {
                   onChange={handleChange}
                   placeholder="30"
                   min="1"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-500"
                   disabled={isPending || isConfirming}
                   required
                 />
