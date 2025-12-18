@@ -65,14 +65,14 @@ export default function CampaignDetailPage() {
 
   const campaign: CampaignDetails | null = summary
     ? {
-        owner: (summary as any)[0] as Address,
-        title: (summary as any)[1] as string,
-        description: (summary as any)[2] as string,
-        token: (summary as any)[3] as Address,
-        goal: (summary as any)[4] as bigint,
-        deadline: (summary as any)[5] as bigint,
-        totalDonated: (summary as any)[6] as bigint,
-        balance: (summary as any)[7] as bigint,
+        owner: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[0],
+        title: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[1],
+        description: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[2],
+        token: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[3],
+        goal: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[4],
+        deadline: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[5],
+        totalDonated: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[6],
+        balance: (summary as readonly [Address, string, string, Address, bigint, bigint, bigint, bigint])[7],
       }
     : null;
 

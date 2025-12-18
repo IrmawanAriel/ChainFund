@@ -115,7 +115,7 @@ export default function Home() {
                 Refund Protection
               </h3>
               <p className="text-slate-600">
-                If a campaign doesn't reach its goal, donors can easily claim their refunds.
+                If a campaign doesn&apos;t reach its goal, donors can easily claim their refunds.
               </p>
             </div>
           </div>
@@ -214,7 +214,7 @@ export default function Home() {
                   </span>
                   <div>
                     <p className="font-semibold text-slate-900">Get Refund if Needed</p>
-                    <p className="text-sm text-slate-600">Automatic refunds if goal isn't met</p>
+                    <p className="text-sm text-slate-600">Automatic refunds if goal isn&apos;t met</p>
                   </div>
                 </li>
               </ol>

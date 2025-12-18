@@ -2,7 +2,7 @@
 
 import { useConfig, useReadContract, useReadContracts } from "wagmi";
 import { ABI, getCampaignFactoryAddress } from "../lib/contracts";
-import { formatEther } from "viem";
+import { formatEther, Address } from "viem";
 import Link from "next/link";
 
 type CampaignSummary = {
@@ -54,8 +54,8 @@ export default function CampaignListPage() {
       ?.map((res, i) => {
         if (!res || !res.result) return null;
 
-        const [owner, title, description, token, goal, deadline, totalDonated] =
-          res.result as any[];
+        const [, title, description, token, goal, deadline, totalDonated] =
+          res.result as [Address, string, string, Address, bigint, bigint, bigint];
 
         return {
           address: addresses[i],

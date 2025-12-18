@@ -16,7 +16,7 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 export default function CreateCampaignPage() {
   const router = useRouter();
   const config = useConfig();
-  const { address: userAddress, isConnected } = useAccount();
+  const { isConnected } = useAccount();
   const factoryAddress = getCampaignFactoryAddress(config.chains[0].id);
 
   const [formData, setFormData] = useState({
@@ -48,7 +48,7 @@ export default function CreateCampaignPage() {
     onLogs(logs) {
       if (logs.length > 0 && hash) {
         const log = logs[0];
-        const campaignAddress = log.args.campaign as Address;
+        const campaignAddress = (log as unknown as { args: { campaign: Address } }).args.campaign;
         setNewCampaignAddress(campaignAddress);
       }
     },
@@ -109,7 +109,7 @@ export default function CreateCampaignPage() {
         functionName: "createCampaign",
         args: [formData.title, formData.description, goalInWei, durationInSeconds],
       });
-    } catch (err) {
+    } catch (err: unknown) {
       console.error("Error creating campaign:", err);
       alert("Error: " + (err as Error).message);
     }
