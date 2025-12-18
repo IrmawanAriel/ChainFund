@@ -29,11 +29,11 @@ export default function CampaignListPage() {
 
   const addresses = (campaignAddresses ?? []) as `0x${string}`[];
   
-  console.log('🔍 Debug Info:');
-  console.log('Factory Address:', factoryAddress);
-  console.log('Campaign Addresses:', campaignAddresses);
-  console.log('Addresses Array:', addresses);
-  console.log('Loading Addresses:', loadingAddresses);
+  // console.log('🔍 Debug Info:');
+  // console.log('Factory Address:', factoryAddress);
+  // console.log('Campaign Addresses:', campaignAddresses);
+  // console.log('Addresses Array:', addresses);
+  // console.log('Loading Addresses:', loadingAddresses);
 
   // Get summary for each campaign
   const { data: summaries, isLoading: loadingSummaries } = useReadContracts({
@@ -69,9 +69,9 @@ export default function CampaignListPage() {
       })
       .filter(Boolean) as CampaignSummary[];
 
-  console.log('📊 Summaries:', summaries);
-  console.log('🎯 Campaigns:', campaigns);
-  console.log('⏳ Loading:', loading);
+  // console.log('📊 Summaries:', summaries);
+  // console.log('🎯 Campaigns:', campaigns);
+  // console.log('⏳ Loading:', loading);
 
   const now = BigInt(Math.floor(Date.now() / 1000));
 

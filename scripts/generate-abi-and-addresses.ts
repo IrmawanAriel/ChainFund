@@ -55,4 +55,4 @@ fs.writeFileSync(
   JSON.stringify(addresses, null, 2)
 );
 
-console.log("✅ ABI & addresses generated to src/app/lib/.generated");
+// console.log("✅ ABI & addresses generated to src/app/lib/.generated");
