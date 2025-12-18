@@ -15,7 +15,7 @@ export const config = getDefaultConfig({
   projectId,
   chains,
   transports: {
-    [sepolia.id]: http(),   // otomatis pakai public RPC; ganti dengan Alchemy/Infura bila perlu
+    [sepolia.id]: http("https://ethereum-sepolia-rpc.publicnode.com"),   // otomatis pakai public RPC; ganti dengan Alchemy/Infura bila perlu
     [localhost.id]: http("http://127.0.0.1:8545"),
   },
   ssr: false, // Disable SSR for WalletConnect
@@ -25,7 +25,7 @@ export const config = getDefaultConfig({
 export const wagmiConfig = createConfig({
   chains,
   transports: {
-    [sepolia.id]: http(),
+    [sepolia.id]: http("https://ethereum-sepolia-rpc.publicnode.com"),
     [localhost.id]: http("http://127.0.0.1:8545"),
   },
   ssr: false, // Disable SSR for WalletConnect
